@@ -1,11 +1,11 @@
 using System.Text;
 
-using Zin.Infra.Database.Entities;
+using Zyn.Infra.Database.Entities;
 
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 
-namespace Zin.API.Secret;
+namespace Zyn.API.Secret;
 
 public class JWTSecret(IConfiguration configuration)
 {

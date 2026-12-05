@@ -1,6 +1,6 @@
-﻿using Zin.Infra.Database.Entities;
+﻿using Zyn.Infra.Database.Entities;
 
-namespace Zin.API.DTO.EnrollmentTokens;
+namespace Zyn.API.DTO.EnrollmentTokens;
 
 public record CreateEnrollmentTokenRequest(string? Lifetime, int? MaxDevices);
 

@@ -1,7 +1,7 @@
-using Zin.API.DTO.Devices;
-using Zin.Infra.Database.Entities;
-using Zin.Infra.Repository;
-using Zin.Infra.Service;
+using Zyn.API.DTO.Devices;
+using Zyn.Infra.Database.Entities;
+using Zyn.Infra.Repository;
+using Zyn.Infra.Service;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

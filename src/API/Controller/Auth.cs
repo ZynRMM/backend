@@ -1,7 +1,7 @@
-using Zin.API.DTO.Auth;
-using Zin.API.Secret;
-using Zin.Infra.Database.Entities;
-using Zin.Infra.Service;
+using Zyn.API.DTO.Auth;
+using Zyn.API.Secret;
+using Zyn.Infra.Database.Entities;
+using Zyn.Infra.Service;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]

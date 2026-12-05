@@ -1,4 +1,4 @@
-namespace Zin.Infra.Database.Entities;
+namespace Zyn.Infra.Database.Entities;
 
 public class DeviceGroup
 {

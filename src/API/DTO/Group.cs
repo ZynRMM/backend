@@ -1,5 +1,5 @@
-using Zin.Infra.Database.Entities;
-namespace Zin.API.DTO.Groups;
+using Zyn.Infra.Database.Entities;
+namespace Zyn.API.DTO.Groups;
 
 public record GroupRequest(string? Name);
 

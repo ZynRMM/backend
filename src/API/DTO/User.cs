@@ -1,9 +1,9 @@
 using System.ComponentModel.DataAnnotations;
 
-using Zin.Infra.Database.Entities;
-using Zin.Infra.Repository;
+using Zyn.Infra.Database.Entities;
+using Zyn.Infra.Repository;
 
-namespace Zin.API.DTO.Users;
+namespace Zyn.API.DTO.Users;
 
 public static class AccountRules
 {

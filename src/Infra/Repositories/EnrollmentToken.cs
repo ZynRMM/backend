@@ -1,7 +1,7 @@
-﻿using Zin.Infra.Database.Context;
-using Zin.Infra.Database.Entities;
+﻿using Zyn.Infra.Database.Context;
+using Zyn.Infra.Database.Entities;
 
-namespace Zin.Infra.Repository;
+namespace Zyn.Infra.Repository;
 
 public class EnrollmentTokenRepository(DBContext _context) : BaseRepository<EnrollmentToken>(_context)
 {

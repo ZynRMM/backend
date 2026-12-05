@@ -1,9 +1,9 @@
-using Zin.API.Response;
+using Zyn.API.Response;
 
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 
-namespace Zin.API.Filter
+namespace Zyn.API.Filter
 {
     public class ResponseFilter : IAsyncAlwaysRunResultFilter
     {

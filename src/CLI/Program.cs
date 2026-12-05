@@ -1,10 +1,10 @@
 ﻿using System.CommandLine;
-using Zin.CLI.Subcommand.Admin;
+using Zyn.CLI.Subcommand.Admin;
 using DotNetEnv;
-using Zin.Infra;
+using Zyn.Infra;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Zin.Infra.Service;
+using Zyn.Infra.Service;
 
 public partial class Program
 {
@@ -17,7 +17,7 @@ public partial class Program
         ServiceCollection services = new ServiceCollection();
         services.AddInfrastructure(configuration);
         await using var provider = services.BuildServiceProvider();
-        RootCommand root = new("Zin CLI");
+        RootCommand root = new("Zyn CLI");
 
         root.Subcommands.Add(Admin.command(provider.GetRequiredService<UserService>()));
         return await root.Parse(args).InvokeAsync();

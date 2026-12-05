@@ -1,9 +1,9 @@
 ﻿using System.Security.Cryptography;
 
-using Zin.Infra.Database.Entities;
-using Zin.Infra.Repository;
+using Zyn.Infra.Database.Entities;
+using Zyn.Infra.Repository;
 
-namespace Zin.Infra.Service;
+namespace Zyn.Infra.Service;
 
 public class EnrollmentTokenService(EnrollmentTokenRepository tokenRepository)
 {

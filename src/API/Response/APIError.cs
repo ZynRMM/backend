@@ -1,4 +1,4 @@
-namespace Zin.API.Response
+namespace Zyn.API.Response
 {
     public class APIError<T>
     {

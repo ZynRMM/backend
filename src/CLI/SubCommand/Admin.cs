@@ -1,7 +1,7 @@
 using System.CommandLine;
-using Zin.Infra.Database.Entities;
-using Zin.Infra.Service;
-namespace Zin.CLI.Subcommand.Admin
+using Zyn.Infra.Database.Entities;
+using Zyn.Infra.Service;
+namespace Zyn.CLI.Subcommand.Admin
 {
     public class Admin
     {

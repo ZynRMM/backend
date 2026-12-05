@@ -1,7 +1,7 @@
 using System.Text;
-using Zin.API.Filter;
-using Zin.API.Secret;
-using Zin.Infra;
+using Zyn.API.Filter;
+using Zyn.API.Secret;
+using Zyn.Infra;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
@@ -30,7 +30,7 @@ public partial class Program
                             BearerFormat = "JWT",
                             Description = "Enter your JWT Access Token."
                         };
-                        document.Info.Title = "Zin RMM";
+                        document.Info.Title = "Zyn RMM";
                         document.Info.Version = "1.0.0";
                         return Task.CompletedTask;
                     }

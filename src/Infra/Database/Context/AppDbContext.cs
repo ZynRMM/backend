@@ -1,8 +1,8 @@
-using Zin.Infra.Database.Configurations;
+using Zyn.Infra.Database.Configurations;
 
 using Microsoft.EntityFrameworkCore;
 
-namespace Zin.Infra.Database.Context;
+namespace Zyn.Infra.Database.Context;
 
 public class DBContext : DbContext
 {

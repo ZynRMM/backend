@@ -1,12 +1,12 @@
-# Zin Server
+# Zyn Server
 
-Zin Server is the backend of Zin. It does two jobs:
+Zyn Server is the backend of Zyn. It does two jobs:
 
-- **gRPC (port 8081):** receives a report from each Zin Exporter (the agent) every few seconds and stores it.
-- **HTTP API (port 8080):** serves the Zin Portal (the web console) with sign-in, devices, groups, users and enrollment tokens.
+- **gRPC (port 8081):** receives a report from each Zyn Exporter (the agent) every few seconds and stores it.
+- **HTTP API (port 8080):** serves the Zyn Portal (the web console) with sign-in, devices, groups, users and enrollment tokens.
 
 ```text
-Exporter (each machine) ──gRPC──► Zin Server ◄──HTTPS── Portal (browser)
+Exporter (each machine) ──gRPC──► Zyn Server ◄──HTTPS── Portal (browser)
                                       │
                                   PostgreSQL
 ```
@@ -76,7 +76,7 @@ pruned by the `MetricRetention` background service.
 ## Docker
 
 ```bash
-docker build -t zin-server .
+docker build -t zyn-server .
 ```
 
-The image applies migrations (`efbundle`) on start, then runs `Zin.API`. It exposes 8080 and 8081.
+The image applies migrations (`efbundle`) on start, then runs `Zyn.API`. It exposes 8080 and 8081.

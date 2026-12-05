@@ -1,7 +1,7 @@
 using System.Linq.Expressions;
 using System.Reflection;
-using Zin.Infra.Database.Context;
-using Zin.Infra.Database.Entities;
+using Zyn.Infra.Database.Context;
+using Zyn.Infra.Database.Entities;
 
 using Microsoft.EntityFrameworkCore;
 

@@ -1,8 +1,8 @@
-using Zin.Infra.Database.Entities;
-using Zin.Infra.Repository;
+using Zyn.Infra.Database.Entities;
+using Zyn.Infra.Repository;
 
 using Microsoft.AspNetCore.Identity;
-namespace Zin.Infra.Service
+namespace Zyn.Infra.Service
 {
     public class UserService(
         UserRepository userRepository,

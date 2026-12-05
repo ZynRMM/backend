@@ -1,9 +1,9 @@
-using Zin.API.Response;
+using Zyn.API.Response;
 
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc.Infrastructure;
 
-namespace Zin.API.Filter
+namespace Zyn.API.Filter
 {
     public class ExceptionFilter : IExceptionHandler
     {

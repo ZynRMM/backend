@@ -1,9 +1,9 @@
-using Zin.Infra.Database.Context;
-using Zin.Infra.Database.Entities;
+using Zyn.Infra.Database.Context;
+using Zyn.Infra.Database.Entities;
 
 using Microsoft.EntityFrameworkCore;
 
-namespace Zin.Infra.Repository;
+namespace Zyn.Infra.Repository;
 
 public record UserAccessIds(Guid[] GroupIds, Guid[] DeviceIds);
 

@@ -1,8 +1,8 @@
 using System.Text.Json;
 
-using Zin.Infra.Database.Entities;
+using Zyn.Infra.Database.Entities;
 
-namespace Zin.API.DTO.Devices;
+namespace Zyn.API.DTO.Devices;
 
 public record DeviceHardware(string Cpu, string Ram, string Disk, string Uptime);
 

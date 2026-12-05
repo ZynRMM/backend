@@ -1,9 +1,9 @@
-using Zin.Infra.Database.Entities;
+using Zyn.Infra.Database.Entities;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
-namespace Zin.Infra.Database.Configurations;
+namespace Zyn.Infra.Database.Configurations;
 
 public class UserConfiguration : IEntityTypeConfiguration<User>
 {

@@ -1,14 +1,14 @@
-using Zin.Infra.Database.Context;
-using Zin.Infra.Database.Entities;
-using Zin.Infra.Repository;
-using Zin.Infra.Service;
+using Zyn.Infra.Database.Context;
+using Zyn.Infra.Database.Entities;
+using Zyn.Infra.Repository;
+using Zyn.Infra.Service;
 
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace Zin.Infra;
+namespace Zyn.Infra;
 
 public static class DependencyInjection
 {

@@ -1,6 +1,6 @@
-﻿using Zin.API.DTO.EnrollmentTokens;
-using Zin.Infra.Database.Entities;
-using Zin.Infra.Service;
+﻿using Zyn.API.DTO.EnrollmentTokens;
+using Zyn.Infra.Database.Entities;
+using Zyn.Infra.Service;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

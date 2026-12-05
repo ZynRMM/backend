@@ -1,6 +1,6 @@
-using Zin.API.DTO.Users;
-using Zin.Infra.Database.Entities;
-using Zin.Infra.Service;
+using Zyn.API.DTO.Users;
+using Zyn.Infra.Database.Entities;
+using Zyn.Infra.Service;
 
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

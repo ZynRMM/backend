@@ -4,7 +4,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
-namespace Zin.Infra.Database.Migrations
+namespace Zyn.Infra.Database.Migrations
 {
     /// <inheritdoc />
     public partial class DeviceMetric : Migration

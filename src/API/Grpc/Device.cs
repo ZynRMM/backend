@@ -1,10 +1,10 @@
-using Zin.API.GRPC;
-using ProcessResponse = Zin.API.DTO.Devices.ProcessResponse;
+using Zyn.API.GRPC;
+using ProcessResponse = Zyn.API.DTO.Devices.ProcessResponse;
 using Grpc.Core;
 
 using Google.Protobuf.WellKnownTypes;
-using Zin.Infra.Database.Entities;
-using Zin.Infra.Service;
+using Zyn.Infra.Database.Entities;
+using Zyn.Infra.Service;
 
 public class GDeviceService(DeviceService deviceService) : DeviceGRPC.DeviceGRPCBase
 {

@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Zin.Infra.Database.Migrations
+namespace Zyn.Infra.Database.Migrations
 {
     /// <inheritdoc />
     public partial class UserProfile : Migration
