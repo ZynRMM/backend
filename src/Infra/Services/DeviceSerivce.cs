@@ -3,7 +3,7 @@ using Zyn.Infra.Repository;
 
 namespace Zyn.Infra.Service
 {
-    public class DeviceService(DeviceRepository deviceRepository, DeviceMetricRepository metricRepository)
+    public class DeviceService(DeviceRepository deviceRepository)
     {
         public async Task<List<Device>> GetDevices()
         {
@@ -25,38 +25,16 @@ namespace Zyn.Infra.Service
         }
         public async Task<Device?> Ping(Device device)
         {
-            Device? saved;
             Device? record = await deviceRepository.FindByID(device.Id);
             if (record == null)
             {
-                saved = await deviceRepository.Create(device);
+                return await deviceRepository.Create(device);
             }
-            else
-            {
-                device.CreatedAt = record.CreatedAt;
-                device.CreatedBy = record.CreatedBy;
-                device.Alias = record.Alias;
-                device.UpdatedAt = DateTime.UtcNow;
-                saved = await deviceRepository.Update(device.Id,device);
-            }
-            if (saved != null)
-            {
-                await metricRepository.Add(new DeviceMetric
-                {
-                    DeviceId = saved.Id,
-                    At = DateTime.UtcNow,
-                    Cpu = device.CpuUsage,
-                    Ram = device.RamUsage,
-                    Disk = device.DiskUsage,
-                    NetIn = device.NetIn,
-                    NetOut = device.NetOut,
-                });
-            }
-            return saved;
-        }
-        public async Task<List<MetricPoint>> GetMetrics(Guid deviceId, DateTime from, TimeSpan step)
-        {
-            return await metricRepository.Series(deviceId, from, step);
+            device.CreatedAt = record.CreatedAt;
+            device.CreatedBy = record.CreatedBy;
+            device.Alias = record.Alias;
+            device.UpdatedAt = DateTime.UtcNow;
+            return await deviceRepository.Update(device.Id, device);
         }
     }
 }

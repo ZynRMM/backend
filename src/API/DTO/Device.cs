@@ -13,24 +13,22 @@ public record ProcessResponse(int Pid, string Name, string User, string Status, 
     public static List<ProcessResponse> FromJson(string json) => JsonSerializer.Deserialize<List<ProcessResponse>>(json, JsonSerializerOptions.Web) ?? [];
 }
 
-public record SetDeviceGroupsRequest(Guid[]? GroupIds);
-
 public record UpdateDeviceRequest(string? Alias);
 
 public record DeviceResponse(
     Guid Id, string Host, string Alias, string Os, string OsVersion, string OsArchitecture, string OsFamily,
-    string Ip, string Mac, bool Online, string AgentVersion, bool AgentOutdated, Guid[] Groups, string Tag,
+    string Ip, string Mac, bool Online, string AgentVersion, bool AgentOutdated, string Tag,
     DateTime LastSeen, DateTime EnrolledAt, double Cpu, double Ram, double Disk, int LatencyMs, DeviceHardware Hardware)
 {
     private static readonly TimeSpan OnlineWindow = TimeSpan.FromMinutes(2);
 
-    public static DeviceResponse From(Device d, Guid[] groups)
+    public static DeviceResponse From(Device d)
     {
         DateTime lastSeen = d.UpdatedAt ?? d.CreatedAt;
         return new DeviceResponse(
             d.Id, d.Hostname, d.Alias, d.OSName, d.OSVersion, d.OSArchitecture, OsFamilyOf(d.OSName),
             d.IPAddress, d.MacAddress, DateTime.UtcNow - lastSeen < OnlineWindow,
-            d.AgentVersion, false, groups, "", lastSeen, d.CreatedAt, d.CpuUsage, d.RamUsage, d.DiskUsage, 0,
+            d.AgentVersion, false, "", lastSeen, d.CreatedAt, d.CpuUsage, d.RamUsage, d.DiskUsage, 0,
             new DeviceHardware(d.CPU, Gigabytes(d.RAM), Gigabytes(d.Disk), Uptime(d.Uptime)));
     }
 

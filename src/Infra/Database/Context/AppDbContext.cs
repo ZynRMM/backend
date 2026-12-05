@@ -14,7 +14,7 @@ public class DBContext : DbContext
         base.OnModelCreating(modelBuilder);
 
         modelBuilder.ApplyConfigurationsFromAssembly(
-            typeof(UserConfiguration).Assembly
+            typeof(DeviceConfiguration).Assembly
         );
     }
 }

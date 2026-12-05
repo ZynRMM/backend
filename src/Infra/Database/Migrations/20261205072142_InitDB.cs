@@ -3,10 +3,10 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
-namespace Zyn.Infra.Database.Migrations
+namespace Infra.Database.Migrations
 {
     /// <inheritdoc />
-    public partial class DeviceTable : Migration
+    public partial class InitDB : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -17,6 +17,7 @@ namespace Zyn.Infra.Database.Migrations
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     Hostname = table.Column<string>(type: "text", nullable: false),
+                    Alias = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     OSName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     OSVersion = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     OSArchitecture = table.Column<string>(type: "character varying(255)", maxLength: 255, nullable: false),
@@ -26,6 +27,13 @@ namespace Zyn.Infra.Database.Migrations
                     RAM = table.Column<long>(type: "bigint", nullable: false),
                     Disk = table.Column<long>(type: "bigint", nullable: false),
                     Uptime = table.Column<long>(type: "bigint", nullable: false),
+                    AgentVersion = table.Column<string>(type: "text", nullable: false),
+                    CpuUsage = table.Column<double>(type: "double precision", nullable: false),
+                    RamUsage = table.Column<double>(type: "double precision", nullable: false),
+                    DiskUsage = table.Column<double>(type: "double precision", nullable: false),
+                    NetIn = table.Column<double>(type: "double precision", nullable: false),
+                    NetOut = table.Column<double>(type: "double precision", nullable: false),
+                    Processes = table.Column<string>(type: "jsonb", nullable: false),
                     CreatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
                     UpdatedAt = table.Column<DateTime>(type: "timestamp with time zone", nullable: true),
                     CreatedBy = table.Column<Guid>(type: "uuid", nullable: true),
