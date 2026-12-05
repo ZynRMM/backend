@@ -1,5 +1,4 @@
 using System.CommandLine;
-using Zyn.Infra.Database.Entities;
 using Zyn.Infra.Service;
 namespace Zyn.CLI.Subcommand.Admin
 {

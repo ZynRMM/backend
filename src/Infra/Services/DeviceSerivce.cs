@@ -1,8 +1,6 @@
 using Zyn.Infra.Database.Entities;
 using Zyn.Infra.Repository;
 
-using Microsoft.AspNetCore.Http.Features;
-
 namespace Zyn.Infra.Service
 {
     public class DeviceService(DeviceRepository deviceRepository, DeviceMetricRepository metricRepository)

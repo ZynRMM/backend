@@ -31,9 +31,6 @@ public static class DependencyInjection
         services.AddScoped<AccessService>();
         services.AddScoped<AccessRepository>();
 
-        services.AddScoped<GroupService>();
-        services.AddScoped<GroupRepository>();
-
         services.AddScoped<EnrollmentTokenService>();
         services.AddScoped<EnrollmentTokenRepository>();
         return services;
