@@ -1,0 +1,24 @@
+{
+	# Plaintext on purpose: the agent dials gRPC without TLS (exporter/internal/report/report.go).
+	auto_https off
+	servers {
+		protocols h1 h2c
+	}
+}
+
+:80 {
+	# gRPC (agents): path is /<proto package>.<service>/<method>, see src/API/Protos/Device.proto
+	handle /device.DeviceGRPC/* {
+		reverse_proxy h2c://api:8001
+	}
+
+	# REST for the frontend's default VITE_API_URL=/api
+	handle_path /api/* {
+		reverse_proxy api:8000
+	}
+
+	# REST
+	handle {
+		reverse_proxy api:8000
+	}
+}
