@@ -6,18 +6,18 @@ Zyn Server is the backend of Zyn. It does two jobs:
 - **HTTP API (port 8080):** serves the Zyn Portal (the web console) with sign-in, devices, groups, users and enrollment tokens.
 
 ```text
-Exporter (each machine) ──gRPC──► Zyn Server ◄──HTTPS── Portal (browser)
+Exporter (each machine) ◄──gRPC──► Zyn Server ◄──HTTPS── Portal (browser)
                                       │
                                   PostgreSQL
 ```
 
 ## Projects
 
-| Project | What it is |
-|---|---|
-| `src/API` | ASP.NET Core host: REST controllers, the gRPC `DeviceGRPC.Ping` service, JWT auth, OpenAPI |
-| `src/Infra` | EF Core (PostgreSQL), entities, migrations, repositories and services |
-| `src/CLI` | Command-line tool; `create-admin` makes the first System account |
+| Project       | What it is                                                                                   |
+| ------------- | -------------------------------------------------------------------------------------------- |
+| `src/API`   | ASP.NET Core host: REST controllers, the gRPC `DeviceGRPC.Ping` service, JWT auth, OpenAPI |
+| `src/Infra` | EF Core (PostgreSQL), entities, migrations, repositories and services                        |
+| `src/CLI`   | Command-line tool; `create-admin` makes the first System account                           |
 
 Requires .NET 10 and PostgreSQL 18.
 
@@ -33,30 +33,30 @@ make server                       # API on :8080, gRPC on :8081
 
 ### Configuration (`.env`)
 
-| Key | Meaning |
-|---|---|
-| `ConnectionStrings__PostgreSQL` | PostgreSQL connection string |
+| Key                                                    | Meaning                                                                         |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `ConnectionStrings__PostgreSQL`                      | PostgreSQL connection string                                                    |
 | `Jwt__Issuer`, `Jwt__Audience`, `Jwt__SecretKey` | JWT settings. The token travels in an HttpOnly cookie. Use a long random secret |
-| `Kestrel__Endpoints__Http__Url` | HTTP listener, default `http://+:8080` |
-| `Kestrel__Endpoints__Grpc__Url` | gRPC listener, default `http://+:8081` (HTTP/2) |
-| `ASPNETCORE_ENVIRONMENT` | Set `Development` to turn on Swagger UI at `/swagger` |
+| `Kestrel__Endpoints__Http__Url`                      | HTTP listener, default `http://+:8080`                                        |
+| `Kestrel__Endpoints__Grpc__Url`                      | gRPC listener, default `http://+:8081` (HTTP/2)                               |
+| `ASPNETCORE_ENVIRONMENT`                             | Set `Development` to turn on Swagger UI at `/swagger`                       |
 
 ## API
 
 Sign-in and sign-out are open; everything else needs the session cookie. Roles are **System** (everything) and **User**
 (only the devices granted to them).
 
-| Method | Endpoint | Who |
-|---|---|---|
-| POST | `/log-in`, `/log-out`, `/sign-in` | anyone |
-| PATCH | `/account` | signed in |
-| GET | `/devices`, `/devices/{id}`, `/devices/{id}/metrics?range=1h\|24h\|7d`, `/devices/{id}/processes` | signed in; a User sees only granted devices |
-| PATCH | `/devices/{id}` (alias) | signed in |
-| PUT | `/devices/{id}/groups` | System |
-| GET | `/groups`, `/groups/{id}` | signed in |
-| POST, PATCH, DELETE | `/groups`, `/groups/{id}` | System |
-| GET, POST, PATCH, DELETE | `/users`, `/users/{id}` | System |
-| GET, POST, DELETE | `/enrollment-tokens`, `/enrollment-tokens/{id}` | System |
+| Method                   | Endpoint                                                                                                | Who                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| POST                     | `/log-in`, `/log-out`, `/sign-in`                                                                 | anyone                                      |
+| PATCH                    | `/account`                                                                                            | signed in                                   |
+| GET                      | `/devices`, `/devices/{id}`, `/devices/{id}/metrics?range=1h\|24h\|7d`, `/devices/{id}/processes` | signed in; a User sees only granted devices |
+| PATCH                    | `/devices/{id}` (alias)                                                                               | signed in                                   |
+| PUT                      | `/devices/{id}/groups`                                                                                | System                                      |
+| GET                      | `/groups`, `/groups/{id}`                                                                           | signed in                                   |
+| POST, PATCH, DELETE      | `/groups`, `/groups/{id}`                                                                           | System                                      |
+| GET, POST, PATCH, DELETE | `/users`, `/users/{id}`                                                                             | System                                      |
+| GET, POST, DELETE        | `/enrollment-tokens`, `/enrollment-tokens/{id}`                                                     | System                                      |
 
 Responses are wrapped as `{ "data": ... }` on success and `{ "error": ... }` on failure.
 
