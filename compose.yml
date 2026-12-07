@@ -1,0 +1,27 @@
+name: Zyn
+
+services:
+  rest:
+    build: .
+    image: zyn-server
+    restart: unless-stopped
+    container_name: ZynREST
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__PostgreSQL: ${ConnectionStrings__PostgreSQL:?set ConnectionStrings__PostgreSQL in .env}
+      Kestrel__Endpoints__Http__Url: http://+:8000
+    ports:
+      - "${REST_PORT:-8000}:8000"
+
+  rpc:
+    build: .
+    image: zyn-server
+    restart: unless-stopped
+    container_name: ZynRPC
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__PostgreSQL: ${ConnectionStrings__PostgreSQL:?set ConnectionStrings__PostgreSQL in .env}
+      Kestrel__Endpoints__Grpc__Url: http://+:8001
+      Kestrel__Endpoints__Grpc__Protocols: Http2
+    ports:
+      - "${RPC_PORT:-8001}:8001"
