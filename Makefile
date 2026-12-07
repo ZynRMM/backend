@@ -1,8 +1,6 @@
 -include .env
-REST_PORT ?= 8000
-RPC_PORT ?= 8001
-export Kestrel__Endpoints__Http__Url ?= http://+:$(REST_PORT)
-export Kestrel__Endpoints__Grpc__Url ?= http://+:$(RPC_PORT)
+export Kestrel__Endpoints__Http__Url ?= http://+:8080
+export Kestrel__Endpoints__Grpc__Url ?= http://+:8888
 export Kestrel__Endpoints__Grpc__Protocols ?= Http2
 export
 

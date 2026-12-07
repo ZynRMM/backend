@@ -2,7 +2,7 @@
 
 Zyn Server is the backend of Zyn. It does two jobs:
 
-- **gRPC (port 8081):** receives a report from each Zyn Exporter (the agent) every few seconds and stores it.
+- **gRPC (port 8888):** receives a report from each Zyn Exporter (the agent) every few seconds and stores it.
 - **HTTP API (port 8080):** serves the Zyn Portal (the web console) with devices.
 
 ```text
@@ -26,7 +26,7 @@ Requires .NET 10 and PostgreSQL 18.
 cp .env.example .env              # fill in the values below
 docker compose -f docker/compose.yml up -d   # PostgreSQL (and Redis); needs docker/.env, see docker/.env.docker.example
 make migrate                      # apply the database migrations
-make server                       # API on :8080, gRPC on :8081
+make server                       # API on :8080, gRPC on :8888
 ```
 
 ### Configuration (`.env`)
@@ -35,7 +35,7 @@ make server                       # API on :8080, gRPC on :8081
 | ------------------------------------------------------ | ------------------------------------------------------------------------------- |
 | `ConnectionStrings__PostgreSQL`                      | PostgreSQL connection string                                                    |
 | `Kestrel__Endpoints__Http__Url`                      | HTTP listener, default `http://+:8080`                                        |
-| `Kestrel__Endpoints__Grpc__Url`                      | gRPC listener, default `http://+:8081` (HTTP/2)                               |
+| `Kestrel__Endpoints__Grpc__Url`                      | gRPC listener, default `http://+:8888` (HTTP/2)                               |
 | `ASPNETCORE_ENVIRONMENT`                             | Set `Development` to turn on Swagger UI at `/swagger`                       |
 
 ## API
@@ -67,4 +67,4 @@ The gRPC port has no TLS and does not check who calls it yet.
 docker build -t zyn-server .
 ```
 
-The image applies migrations (`efbundle`) on start, then runs `Zyn.API`. It exposes 8080 and 8081.
+The image applies migrations (`efbundle`) on start, then runs `Zyn.API`. It exposes 8080 and 8888.
